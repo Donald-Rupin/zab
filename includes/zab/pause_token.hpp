@@ -134,7 +134,7 @@ namespace zab {
             void
             unpause() noexcept
             {
-                auto old_value = resuming_.exchange(kUnpausedFlag, std::memory_order_release);
+                auto old_value = resuming_.exchange(kUnpausedFlag, std::memory_order_acq_rel);
 
                 if (old_value == kUnpausedFlag) { return; }
 
@@ -191,8 +191,8 @@ namespace zab {
                     if (resuming_.compare_exchange_weak(
                             previous,
                             reinterpret_cast<std::uintptr_t>(pauser_),
-                            std::memory_order_acquire,
-                            std::memory_order_relaxed))
+                            std::memory_order_acq_rel,
+                            std::memory_order_acquire))
                     {
 
                         return true;
