@@ -38,6 +38,7 @@
 #define ZAB_SIGNAL_HANDLER_HPP_
 
 #include <algorithm>
+#include <atomic>
 #include <cstdint>
 #include <functional>
 #include <map>
@@ -125,7 +126,7 @@ namespace zab {
             event_loop::io_event* handle_;
 
             int  fds_[2];
-            bool running_ = false;
+            std::atomic<bool> running_ = false;
     };
 
 }   // namespace zab
